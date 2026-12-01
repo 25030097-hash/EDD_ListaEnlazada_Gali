@@ -125,7 +125,58 @@ namespace ListaEnlazada
             }
             return sb.ToString();
         }
+
+
+        public bool EsPar(int numero)
+        {
+            return numero % 2 == 0;
+        }
+
+        public bool EsPrimo(int numero)
+        {
+            if (numero < 2)
+                return false;
+            if (numero == 2)
+                return true;
+            if (numero % 2 == 0)
+                return false;
+
+            for (int i = 3; i * i <= numero; i += 2)
+            {
+                if (numero % i == 0)
+                    return false;
+            }
+            return true;
+        }
+
+        public MiListaEnlazada ObtenerPares()
+        {
+            MiListaEnlazada pares = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPar(actual.Dato))
+                    pares.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+            }
+            return pares;
+        }
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            MiListaEnlazada primos = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPrimo(actual.Dato))
+                    primos.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+            }
+            return primos;
+        }
     }
 }
+
 
 

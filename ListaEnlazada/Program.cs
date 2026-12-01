@@ -2,19 +2,14 @@
 
 MiListaEnlazada lista = new MiListaEnlazada();
 
-lista.Agregar(10);
-lista.Agregar(20);
-lista.Agregar(30);
-Console.WriteLine(lista);
+for (int i = 1; i <=10; i++)
+    {
+    lista.Agregar(i);
+}
 
-lista.Insertar(1, 15);
-Console.WriteLine(lista);
-
-lista.EliminarPorPosicion(0);
-Console.WriteLine(lista);
-
-lista.EliminarPorValor(30);
-Console.WriteLine(lista);
-
-Console.WriteLine("Cantidad: " + lista.Cantidad);
-
+Console.WriteLine("Lista:      " + lista);
+Console.WriteLine("Pares:      " + lista.ObtenerPares());
+Console.WriteLine("Primos:     " + lista.ObtenerPrimos());
+Console.WriteLine("EsPar(4):   " + lista.EsPar(4));
+Console.WriteLine("EsPrimo(7): " + lista.EsPrimo(7));
+Console.WriteLine("EsPrimo(1): " + lista.EsPrimo(1));
