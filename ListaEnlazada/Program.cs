@@ -1,18 +1,33 @@
 ﻿using ListaEnlazada;
-MiListaEnlazada lista = new MiListaEnlazada();
 
-lista.Llenar(10, 1, 100);
-Console.WriteLine("Llenada:    " + lista);
-
-bool ok = lista.Cambiar(0, 999);
-Console.WriteLine("Cambiar(0, 999): " + ok);
-Console.WriteLine("Despues:   " + lista);
-
-ok = lista.Cambiar(50, 1);
-Console.WriteLine("Cambiar(50, 1): " + ok + " (la posicion 50 no existe)");
-
+MiListaEnlazada burbuja = new MiListaEnlazada();
+burbuja.Agregar(8);
+burbuja.Agregar(5);
+burbuja.Agregar(1);
+burbuja.Agregar(9);
+Console.WriteLine("Burbuja antes:      " + burbuja);
+long ns = burbuja.OrdenamientoBurbuja();
+Console.WriteLine("Burbuja despues:   " + burbuja);
+Console.WriteLine("Tiempo: " + Cronometro.Formatear(ns));
 Console.WriteLine();
 
-MiListaEnlazada grande = new MiListaEnlazada();
-grande.Llenar(500000, 1, 1000000);
-Console.WriteLine("Lista grande creada con " + grande.Cantidad + " registros");
+MiListaEnlazada seleccion = new MiListaEnlazada();
+seleccion.Agregar(15);
+seleccion.Agregar(18);
+seleccion.Agregar(20);
+seleccion.Agregar(2);
+Console.WriteLine("Seleccion antes:   " + seleccion);
+ns = seleccion.OrdenamientoSeleccion();
+Console.WriteLine("Seleccion despues: " + seleccion);
+Console.WriteLine("Tiempo: " + Cronometro.Formatear(ns));
+Console.WriteLine();
+
+MiListaEnlazada insercion = new MiListaEnlazada();
+insercion.Agregar(9);
+insercion.Agregar(4);
+insercion.Agregar(7);
+insercion.Agregar(3);
+Console.WriteLine("Insercion antes:    " + insercion);
+ns = insercion.OrdenamientoInsercion();
+Console.WriteLine("Insercion despues:  " + insercion);
+Console.WriteLine("Tiempo: " + Cronometro.Formatear(ns));

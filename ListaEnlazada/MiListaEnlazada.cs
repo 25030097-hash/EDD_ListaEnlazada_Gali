@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Diagnostics;
 using System.Text;
-using System.Diagnostics;
+
 namespace ListaEnlazada
 {
-    internal class MiListaEnlazada
+    public class MiListaEnlazada
     {
         private Nodo? _inicio;
         private Nodo? _fin;
@@ -19,6 +18,8 @@ namespace ListaEnlazada
         {
             get { return _cantidad; }
         }
+
+      
         public void Agregar(int valor)
         {
             Nodo nuevo = new Nodo(valor);
@@ -29,12 +30,13 @@ namespace ListaEnlazada
             }
             else
             {
-
-                _fin.Siguiente = nuevo;
+                _fin!.Siguiente = nuevo;
                 _fin = nuevo;
             }
             _cantidad++;
         }
+
+       
         public bool Insertar(int posicion, int valor)
         {
             if (posicion < 0 || posicion > _cantidad)
@@ -54,10 +56,10 @@ namespace ListaEnlazada
             }
             else
             {
-                Nodo actual = _inicio;
+                Nodo actual = _inicio!;
                 for (int i = 0; i < posicion - 1; i++)
                 {
-                    actual = actual.Siguiente;
+                    actual = actual.Siguiente!;
                 }
                 nuevo.Siguiente = actual.Siguiente;
                 actual.Siguiente = nuevo;
@@ -65,6 +67,8 @@ namespace ListaEnlazada
             _cantidad++;
             return true;
         }
+
+     
         public bool EliminarPorPosicion(int posicion)
         {
             if (posicion < 0 || posicion >= _cantidad)
@@ -92,6 +96,7 @@ namespace ListaEnlazada
             return true;
         }
 
+       
         public bool EliminarPorValor(int valor)
         {
             Nodo? actual = _inicio;
@@ -108,6 +113,87 @@ namespace ListaEnlazada
             return false;
         }
 
+       
+        public bool Cambiar(int posicion, int nuevoValor)
+        {
+            if (posicion < 0 || posicion >= _cantidad)
+                return false;
+
+            Nodo actual = _inicio!;
+            for (int i = 0; i < posicion; i++)
+            {
+                actual = actual.Siguiente!;
+            }
+            actual.Dato = nuevoValor;
+            return true;
+        }
+
+       
+        public void Llenar(int cantidad, int minimo, int maximo)
+        {
+            Random aleatorio = new Random();
+
+            for (int i = 0; i < cantidad; i++)
+            {
+                Agregar(aleatorio.Next(minimo, maximo + 1));
+            }
+        }
+
+        
+        public bool EsPar(int numero)
+        {
+            return numero % 2 == 0;
+        }
+
+        
+        public bool EsPrimo(int numero)
+        {
+            if (numero < 2)
+                return false;
+            if (numero == 2)
+                return true;
+            if (numero % 2 == 0)
+                return false;
+
+            for (int i = 3; i * i <= numero; i += 2)
+            {
+                if (numero % i == 0)
+                    return false;
+            }
+            return true;
+        }
+
+        
+        public MiListaEnlazada ObtenerPares()
+        {
+            MiListaEnlazada pares = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPar(actual.Dato))
+                    pares.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+            }
+            return pares;
+        }
+
+       
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            MiListaEnlazada primos = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPrimo(actual.Dato))
+                    primos.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+            }
+            return primos;
+        }
+
+       
         public int BusquedaSecuencial(int valor)
         {
             Nodo? actual = _inicio;
@@ -124,6 +210,7 @@ namespace ListaEnlazada
             return -1;
         }
 
+      
         public int BusquedaSecuencialMejorada(int valor, out int comparaciones, out long nanosegundos)
         {
             long inicioTiempo = Stopwatch.GetTimestamp();
@@ -150,6 +237,7 @@ namespace ListaEnlazada
             return encontrado;
         }
 
+      
         public MiListaEnlazada BuscarTodos(int valor, out long nanosegundos)
         {
             long inicioTiempo = Stopwatch.GetTimestamp();
@@ -166,37 +254,124 @@ namespace ListaEnlazada
                 actual = actual.Siguiente;
                 posicion++;
             }
+
             long finTiempo = Stopwatch.GetTimestamp();
             nanosegundos = Cronometro.TicksANanosegundos(finTiempo - inicioTiempo);
             return posiciones;
         }
 
-        public bool Cambiar(int posicion, int nuevoValor)
+      
+        public long OrdenamientoBurbuja()
         {
-            if (posicion < 0 || posicion >= _cantidad)
-                return false;
+            long inicioTiempo = Stopwatch.GetTimestamp();
 
-            Nodo actual = _inicio!;
-            for (int i = 0; i < posicion; i++)
+            if (_cantidad > 1)
             {
-                actual = actual.Siguiente!;
+                bool huboCambio;
+                Nodo? limite = null;
+
+                do
+                {
+                    huboCambio = false;
+                    Nodo actual = _inicio!;
+
+                    while (actual.Siguiente != limite)
+                    {
+                        if (actual.Dato > actual.Siguiente!.Dato)
+                        {
+                            int temporal = actual.Dato;
+                            actual.Dato = actual.Siguiente.Dato;
+                            actual.Siguiente.Dato = temporal;
+                            huboCambio = true;
+                        }
+                        actual = actual.Siguiente;
+                    }
+                    limite = actual;
+                } while (huboCambio);
             }
-            actual.Dato = nuevoValor;
-            return true;
+
+            long finTiempo = Stopwatch.GetTimestamp();
+            return Cronometro.TicksANanosegundos(finTiempo - inicioTiempo);
         }
 
-        public void Llenar(int cantidad, int minimo, int maximo)
+        
+        public long OrdenamientoSeleccion()
         {
-            Random aleatorio = new Random();
+            long inicioTiempo = Stopwatch.GetTimestamp();
 
-            for (int i = 0; i < cantidad; i++)
+            Nodo? actual = _inicio;
+            while (actual != null && actual.Siguiente != null)
             {
-                Agregar(aleatorio.Next(minimo, maximo + 1));
+                Nodo minimo = actual;
+                Nodo? recorrido = actual.Siguiente;
+
+                while (recorrido != null)
+                {
+                    if (recorrido.Dato < minimo.Dato)
+                        minimo = recorrido;
+                    recorrido = recorrido.Siguiente;
+                }
+
+                if (minimo != actual)
+                {
+                    int temporal = actual.Dato;
+                    actual.Dato = minimo.Dato;
+                    minimo.Dato = temporal;
+                }
+                actual = actual.Siguiente;
             }
+
+            long finTiempo = Stopwatch.GetTimestamp();
+            return Cronometro.TicksANanosegundos(finTiempo - inicioTiempo);
         }
 
+       
+        public long OrdenamientoInsercion()
+        {
+            long inicioTiempo = Stopwatch.GetTimestamp();
 
+            if (_cantidad > 1)
+            {
+                Nodo? ordenada = null;
+                Nodo? actual = _inicio;
 
+                while (actual != null)
+                {
+                    Nodo? siguiente = actual.Siguiente;
+
+                    if (ordenada == null || actual.Dato < ordenada.Dato)
+                    {
+                        actual.Siguiente = ordenada;
+                        ordenada = actual;
+                    }
+                    else
+                    {
+                        Nodo buscador = ordenada;
+                        while (buscador.Siguiente != null && buscador.Siguiente.Dato <= actual.Dato)
+                        {
+                            buscador = buscador.Siguiente;
+                        }
+                        actual.Siguiente = buscador.Siguiente;
+                        buscador.Siguiente = actual;
+                    }
+                    actual = siguiente;
+                }
+
+                _inicio = ordenada;
+
+                Nodo ultimo = _inicio!;
+                while (ultimo.Siguiente != null)
+                {
+                    ultimo = ultimo.Siguiente;
+                }
+                _fin = ultimo;
+            }
+
+            long finTiempo = Stopwatch.GetTimestamp();
+            return Cronometro.TicksANanosegundos(finTiempo - inicioTiempo);
+        }
+
+        // 6. ToString
         public override string ToString()
         {
             if (_inicio == null)
@@ -214,58 +389,5 @@ namespace ListaEnlazada
             }
             return sb.ToString();
         }
-
-
-        public bool EsPar(int numero)
-        {
-            return numero % 2 == 0;
-        }
-
-        public bool EsPrimo(int numero)
-        {
-            if (numero < 2)
-                return false;
-            if (numero == 2)
-                return true;
-            if (numero % 2 == 0)
-                return false;
-
-            for (int i = 3; i * i <= numero; i += 2)
-            {
-                if (numero % i == 0)
-                    return false;
-            }
-            return true;
-        }
-
-        public MiListaEnlazada ObtenerPares()
-        {
-            MiListaEnlazada pares = new MiListaEnlazada();
-            Nodo? actual = _inicio;
-
-            while (actual != null)
-            {
-                if (EsPar(actual.Dato))
-                    pares.Agregar(actual.Dato);
-                actual = actual.Siguiente;
-            }
-            return pares;
-        }
-        public MiListaEnlazada ObtenerPrimos()
-        {
-            MiListaEnlazada primos = new MiListaEnlazada();
-            Nodo? actual = _inicio;
-
-            while (actual != null)
-            {
-                if (EsPrimo(actual.Dato))
-                    primos.Agregar(actual.Dato);
-                actual = actual.Siguiente;
-            }
-            return primos;
-        }
     }
 }
-
-
-
