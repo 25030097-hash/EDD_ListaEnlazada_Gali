@@ -1,34 +1,18 @@
 ﻿using ListaEnlazada;
-
 MiListaEnlazada lista = new MiListaEnlazada();
-lista.Agregar(10);
-lista.Agregar(20);
-lista.Agregar(10);
-lista.Agregar(30);
-lista.Agregar(10);
 
-Console.WriteLine("Lista: " + lista);
-Console.WriteLine();
+lista.Llenar(10, 1, 100);
+Console.WriteLine("Llenada:    " + lista);
 
-int pos = lista.BusquedaSecuencial(30);
-if (pos != -1)
-    Console.WriteLine("Secuencial: el 30 esta en la posicion " + pos);
-pos = lista.BusquedaSecuencial(99);
-if (pos != -1)
-    Console.WriteLine("Secuencial: el 99 está en la posición " + pos);
-else
-    Console.WriteLine("Secuencial: el 99 no fue encontrado");
+bool ok = lista.Cambiar(0, 999);
+Console.WriteLine("Cambiar(0, 999): " + ok);
+Console.WriteLine("Despues:   " + lista);
+
+ok = lista.Cambiar(50, 1);
+Console.WriteLine("Cambiar(50, 1): " + ok + " (la posicion 50 no existe)");
 
 Console.WriteLine();
 
-pos = lista.BusquedaSecuencialMejorada(30, out int comparaciones, out long ns);
-Console.WriteLine("Mejorada: posición " + pos + ", comparaciones: " + comparaciones);
-Console.WriteLine("Tiempo: " + Cronometro.Formatear(ns));
-
-Console.WriteLine();
-
-MiListaEnlazada todas = lista.BuscarTodos(10, out long ns2);
-Console.WriteLine("BuscarTodos(10) - Posiciones: " + todas);
-Console.WriteLine("Tiempo: " + Cronometro.Formatear(ns2));
-
-Console.ReadKey();
+MiListaEnlazada grande = new MiListaEnlazada();
+grande.Llenar(500000, 1, 1000000);
+Console.WriteLine("Lista grande creada con " + grande.Cantidad + " registros");

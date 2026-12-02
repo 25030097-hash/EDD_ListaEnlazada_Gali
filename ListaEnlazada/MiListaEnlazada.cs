@@ -171,6 +171,32 @@ namespace ListaEnlazada
             return posiciones;
         }
 
+        public bool Cambiar(int posicion, int nuevoValor)
+        {
+            if (posicion < 0 || posicion >= _cantidad)
+                return false;
+
+            Nodo actual = _inicio!;
+            for (int i = 0; i < posicion; i++)
+            {
+                actual = actual.Siguiente!;
+            }
+            actual.Dato = nuevoValor;
+            return true;
+        }
+
+        public void Llenar(int cantidad, int minimo, int maximo)
+        {
+            Random aleatorio = new Random();
+
+            for (int i = 0; i < cantidad; i++)
+            {
+                Agregar(aleatorio.Next(minimo, maximo + 1));
+            }
+        }
+
+
+
         public override string ToString()
         {
             if (_inicio == null)
