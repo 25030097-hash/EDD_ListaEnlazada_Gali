@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-
+using System.Diagnostics;
 namespace ListaEnlazada
 {
     internal class MiListaEnlazada
@@ -106,6 +106,69 @@ namespace ListaEnlazada
                 posicion++;
             }
             return false;
+        }
+
+        public int BusquedaSecuencial(int valor)
+        {
+            Nodo? actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                    return posicion;
+
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;
+        }
+
+        public int BusquedaSecuencialMejorada(int valor, out int comparaciones, out long nanosegundos)
+        {
+            long inicioTiempo = Stopwatch.GetTimestamp();
+
+            Nodo? actual = _inicio;
+            int posicion = 0;
+            int encontrado = -1;
+            comparaciones = 0;
+
+            while (actual != null)
+            {
+                comparaciones++;
+                if (actual.Dato == valor)
+                {
+                    encontrado = posicion;
+                    break;
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+
+            long finTiempo = Stopwatch.GetTimestamp();
+            nanosegundos = Cronometro.TicksANanosegundos(finTiempo - inicioTiempo);
+            return encontrado;
+        }
+
+        public MiListaEnlazada BuscarTodos(int valor, out long nanosegundos)
+        {
+            long inicioTiempo = Stopwatch.GetTimestamp();
+
+            MiListaEnlazada posiciones = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                    posiciones.Agregar(posicion);
+
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            long finTiempo = Stopwatch.GetTimestamp();
+            nanosegundos = Cronometro.TicksANanosegundos(finTiempo - inicioTiempo);
+            return posiciones;
         }
 
         public override string ToString()
